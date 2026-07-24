@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramen Tonkotsu Artesanal — Receta Sincronizada</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <span class="badge">Receta Interactiva</span>
+      <h1>Ramen Tonkotsu Artesanal</h1>
+      <p>Un caldo rico y colágeno con fideos frescos y chashu marinado. Sigue el ritmo o explora los pasos a tu propio tiempo.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Reproductor de Audio -->
+    <section class="player-card" aria-label="Controlador de música y sincronización">
+      <audio id="bg-music" preload="metadata">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+
+      <div class="player-controls">
+        <button id="btn-play-pause" class="btn-primary" aria-label="Iniciar receta con música">
+          <span id="play-icon">▶</span>
+          <span id="play-text">Iniciar Receta</span>
+        </button>
+
+        <div class="time-display">
+          <span id="current-time">00:00</span> / <span id="total-time">00:00</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-container" id="progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Indicador de Pasos / Timeline de la Receta -->
+    <nav class="recipe-timeline" aria-label="Pasos de la receta">
+      <ul id="timeline-list">
+        <!-- Generado dinámicamente mediante JS -->
+      </ul>
+    </nav>
+
+    <!-- Visor Principal del Paso e Ingrediente -->
+    <section class="showcase" aria-live="polite">
+      <div class="showcase-card">
+        
+        <div class="showcase-image-wrapper">
+          <img id="step-image" src="" alt="">
+          <span id="step-type-badge" class="type-badge">Preparación</span>
+        </div>
+
+        <div class="showcase-details">
+          <div class="showcase-header">
+            <span id="step-counter" class="step-number">Paso 1</span>
+            <h2 id="step-title">Cargando...</h2>
+          </div>
+          
+          <p id="step-description">Cargando instrucciones...</p>
+
+          <!-- Ingrediente Destacado -->
+          <div id="ingredient-spotlight" class="ingredient-box">
+            <img id="ingredient-img" src="" alt="Ingrediente">
+            <div>
+              <span class="ingredient-label">Ingrediente Clave</span>
+              <h3 id="ingredient-name">Cargando...</h3>
+              <p id="ingredient-amount">-</p>
+            </div>
+          </div>
+
+          <!-- Navegación Manual -->
+          <div class="manual-controls">
+            <button id="btn-prev" class="btn-secondary" aria-label="Paso anterior">← Anterior</button>
+            <button id="btn-next" class="btn-secondary" aria-label="Siguiente paso">Siguiente →</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Receta & Experiencia Interactiva creada por <strong>Steicy</strong></p>
+      <p class="subfooter">Desarrollado para la práctica de Desarrollo Web | 2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

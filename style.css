@@ -1,0 +1,369 @@
+/* ==========================================================================
+   Variables de Diseño y Paleta de Colores
+   ========================================================================== */
+:root {
+  --bg-color: #121214;
+  --surface-color: #1e1e24;
+  --surface-hover: #2a2a32;
+  --primary: #e67e22;
+  --primary-hover: #d35400;
+  --text-main: #fcfcfc;
+  --text-muted: #a0a0b0;
+  --border-color: #333340;
+  --radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset y Caja */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden; /* Evita scroll horizontal indeseado */
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px; /* Espaciado lateral seguro para móviles */
+}
+
+/* ==========================================================================
+   Header / Hero (Fluido)
+   ========================================================================== */
+.hero {
+  padding: 32px 0 16px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(230, 126, 34, 0.15);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 5vw, 3rem); /* Se adapta según el ancho de pantalla */
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+}
+
+/* ==========================================================================
+   Reproductor de Audio (Responsivo)
+   ========================================================================== */
+.player-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 20px 0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.player-controls {
+  display: flex;
+  flex-direction: column; /* Apilado en pantallas pequeñas */
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn-primary {
+  width: 100%; /* Botón ancho completo en móvil */
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--transition);
+  min-height: 48px; /* Tamaño táctil accesible */
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.time-display {
+  font-family: monospace;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.progress-bar-container {
+  height: 10px;
+  background: var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.1s linear;
+}
+
+/* Layout horizontal en tablets y escritorio */
+@media (min-width: 576px) {
+  .player-card {
+    padding: 20px;
+  }
+
+  .player-controls {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .btn-primary {
+    width: auto; /* Ancho natural en pantallas más grandes */
+  }
+}
+
+/* ==========================================================================
+   Timeline / Pasos (Deslizamiento táctil suave)
+   ========================================================================== */
+.recipe-timeline ul {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+  overflow-x: auto; /* Permite deslizar horizontalmente en móvil */
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.timeline-item {
+  flex: 0 0 auto; /* Evita que se aplasten los botones en pantallas chicas */
+  min-width: 130px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.timeline-item.active {
+  background: rgba(230, 126, 34, 0.2);
+  border-color: var(--primary);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Showcase / Ficha Principal (Grid Adaptativo)
+   ========================================================================== */
+.showcase-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr; /* Una sola columna para teléfonos */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  margin-bottom: 32px;
+}
+
+.showcase-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px; /* Altura optimizada para móviles */
+}
+
+.showcase-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.type-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  color: var(--primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.showcase-details {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.step-number {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.showcase-header h2 {
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  margin: 4px 0 10px;
+}
+
+.showcase-details p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Ficha del Ingrediente Destacado */
+.ingredient-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.ingredient-box img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ingredient-label {
+  font-size: 0.7rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.ingredient-box h3 {
+  font-size: 0.95rem;
+  margin: 1px 0;
+}
+
+.ingredient-box p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Botones de Navegación Manual */
+.manual-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  flex: 1;
+  min-height: 44px;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--text-muted);
+}
+
+/* Ajustes para Escritorio / Pantallas Anchas (≥ 768px) */
+@media (min-width: 768px) {
+  .hero {
+    padding: 40px 0 24px;
+  }
+
+  .showcase-card {
+    grid-template-columns: 1fr 1.2fr; /* Columna de foto + Columna de texto */
+  }
+
+  .showcase-image-wrapper {
+    height: 100%; /* La imagen toma toda la altura de la tarjeta */
+    min-height: 320px;
+  }
+
+  .showcase-details {
+    padding: 32px;
+  }
+
+  .ingredient-box {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .ingredient-box img {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  margin-top: auto;
+  padding: 24px 0;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.subfooter {
+  font-size: 0.75rem;
+  margin-top: 4px;
+  opacity: 0.7;
+}
